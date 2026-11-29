@@ -22,10 +22,8 @@ Only the app names use brand fonts: Crimson Pro, Archivo, IBM Plex Sans and Cinz
 
 ## Assets
 
-- `public/images/alexander-ember.webp`: generated portrait based on Alexander's `temp/studio_shot.jpg` and `temp/profile_photo.jpg`. The new lighting, clothing and background are AI-generated; the page labels the portrait accordingly. The original generated PNG is retained in the local image-generation output directory.
-- `public/images/freediving-surface.webp`: supplied underwater view looking up at the divers, converted to WebP. The two freediving images share a swipeable carousel with arrows, keyboard navigation and position dots.
-- `public/images/freediving-blue.webp`: supplied edited freediving portrait, `Freediver in the Deep Blue.png`, converted to WebP. The full frame is retained on desktop and mobile.
-- `public/images/climbing-river.webp` and `public/images/climbing-summit.webp`: supplied climbing photographs, converted to WebP and displayed in a second carousel. Both galleries use matching 4:5 frames below the introduction, aligned side by side on desktop and stacked on mobile. The river image is aligned to its lower edge to keep the climber visible.
+- `src/assets/alexander-ember.webp` contains the portrait used to generate responsive images at build time. It is based on Alexander's `temp/studio_shot.jpg` and `temp/profile_photo.jpg`. The new lighting, clothing and background are AI-generated, as the page notes. The original PNG is in the local image-generation output directory.
+- `src/assets/gallery/` contains the four freediving and climbing photos. Astro builds responsive 4:5 previews for the two carousels. The river preview is aligned to its lower edge to keep the climber visible. The lightbox loads the full photo in its original colors when opened.
 - UI symbols use the project's installed Solar icons through `astro-icon`.
 - `public/images/projects/`: local WebP previews from MarrowTech. MarrowTalk and Vibe Translate use the hub's preview assets; DoMarrow and Ashen Omega use the screenshots linked by the hub, resized to 1280 × 800. The cards do not call a screenshot service at runtime.
 

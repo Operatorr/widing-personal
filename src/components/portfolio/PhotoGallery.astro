@@ -1,17 +1,49 @@
 ---
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
+import type { ImageMetadata } from 'astro';
+
 interface Props {
   label: string;
   caption: string;
   variant?: 'main' | 'detail';
-  photos: { src: string; alt: string; width: number; height: number; position?: string }[];
+  photos: { src: ImageMetadata; alt: string; position?: 'bottom' }[];
 }
 const { label, caption, variant = 'main', photos } = Astro.props;
+const sizes = '(max-width: 760px) 100vw, (max-width: 1050px) calc(50vw - 46px), (max-width: 1512px) calc(50vw - 76px), 680px';
+const maxPreviewWidth = variant === 'detail' ? 640 : 960;
 ---
 <figure class={`photo-${variant}`} data-gallery>
   <div class="photo-carousel" role="region" aria-roledescription="carousel" aria-label={label}>
     <div class="photo-track" tabindex="0" aria-label="Photos. Use left and right arrow keys to browse.">
-      {photos.map((photo, index) => <div class="photo-slide" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${photos.length}`}><button class="photo-open" type="button" aria-haspopup="dialog" aria-label={`View photo ${index + 1} in original color: ${photo.alt}`}><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} style={photo.position ? `object-position: ${photo.position}` : undefined} loading="lazy" /></button></div>)}
+      {photos.map((photo, index) => {
+        // Keep the CSS frame's 4:5 crop without upscaling the source.
+        const width = Math.floor(Math.min(maxPreviewWidth, photo.src.width, photo.src.height * 4 / 5) / 4) * 4;
+        const widths = [320, 480, 640, 800].filter(size => size < width).concat(width);
+        return (
+          <div class="photo-slide" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${photos.length}`}>
+            <button class="photo-open" type="button" aria-haspopup="dialog" aria-label={`View photo ${index + 1} in original color: ${photo.alt}`}>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={width}
+                height={width * 5 / 4}
+                widths={widths}
+                sizes={sizes}
+                layout="full-width"
+                fit="cover"
+                position={photo.position ?? 'center'}
+                format="webp"
+                quality={70}
+                loading="lazy"
+                data-original={photo.src.src}
+                data-original-width={photo.src.width}
+                data-original-height={photo.src.height}
+              />
+            </button>
+          </div>
+        );
+      })}
     </div>
     <span class="photo-count" aria-live="polite" aria-atomic="true">1 / {photos.length}</span>
     <button class="photo-arrow photo-prev" type="button" aria-label="Previous photo" aria-disabled="true"><Icon name="solar:alt-arrow-left-linear" /></button>

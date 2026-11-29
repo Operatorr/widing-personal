@@ -2,6 +2,8 @@
 import PhotoGallery from './PhotoGallery.astro';
 import FreedivingGallery from './FreedivingGallery.astro';
 import { Icon } from 'astro-icon/components';
+import river from '../../assets/gallery/climbing-river.webp';
+import summit from '../../assets/gallery/climbing-summit.webp';
 import { resume } from '../../lib/resume';
 const linkedin = resume.basics.profiles[0].url;
 // Qualitative visual levels; the written descriptions remain authoritative.
@@ -22,8 +24,8 @@ function languageLevel(fluency: string) {
   <div class="shell about-grid">
     <FreedivingGallery />
     <PhotoGallery variant="detail" label="Climbing photos" caption="Climbing / Above the water" photos={[
-      { src: '/images/climbing-summit.webp', alt: 'A climber balancing on a granite summit above the mountains and coast', width: 1080, height: 810, position: '50% 50%' },
-      { src: '/images/climbing-river.webp', alt: 'A climber ascending a rock face above turquoise river rapids', width: 720, height: 900, position: '50% 100%' },
+      { src: summit, alt: 'A climber balancing on a granite summit above the mountains and coast' },
+      { src: river, alt: 'A climber ascending a rock face above turquoise river rapids', position: 'bottom' },
     ]} />
   </div>
   <div class="shell background-grid">

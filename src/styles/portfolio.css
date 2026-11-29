@@ -2409,3 +2409,24 @@ html.photo-modal-open { overflow: hidden; }
 .motion-word {
   display: inline-block;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-heading h1 {
+    animation: hero-rise 0.9s var(--ease-out) backwards;
+    --hero-rise: 25px;
+  }
+  .hero-intro {
+    animation: hero-rise 0.9s var(--ease-out) 0.12s backwards;
+    --hero-rise: 16px;
+  }
+  .phone-wrap {
+    animation: hero-rise 1.3s var(--ease-out) 0.1s backwards;
+    --hero-rise: 40px;
+    --hero-rotate: -4deg;
+  }
+}
+@keyframes hero-rise {
+  from {
+    translate: 0 var(--hero-rise);
+    rotate: var(--hero-rotate, 0deg);
+  }
+}

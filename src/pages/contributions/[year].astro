@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Contributions from '../../components/portfolio/Contributions.astro';
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import { years } from '../../lib/contributions';
+
+export const getStaticPaths = (() => years.map(year => ({
+  params: { year: String(year) },
+  props: { year },
+}))) satisfies GetStaticPaths;
+
+const { year } = Astro.props;
+---
+<PortfolioLayout title={`Commit history for ${year} | Alexander Widing`} description={`Alexander Widing's daily GitHub and Bitbucket commit counts for ${year}.`}>
+  <main id="main">
+    <Contributions year={year} />
+    <footer class="shell archive-footer"><a class="text-link" href="/#contributions">← Back to the portfolio</a></footer>
+  </main>
+</PortfolioLayout>
+
+<style>
+  .archive-footer { padding-block: 24px; }
+</style>

@@ -1,4 +1,5 @@
 ---
+import portrait from '../assets/alexander-ember.webp';
 import '../styles/portfolio.css';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
@@ -17,7 +18,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://widing.dev'
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/images/alexander-ember.webp', canonical)} />
+    <meta property="og:image" content={new URL(portrait.src, canonical)} />
     <meta property="og:image:alt" content="Warm studio portrait of Alexander Widing" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>

@@ -24,10 +24,10 @@ function setupGallery(gallery: HTMLElement) {
   const showOriginal = (index: number) => {
     modalActive = Math.max(0, Math.min(images.length - 1, index));
     const image = images[modalActive];
-    modalImage.src = image.currentSrc || image.src;
     modalImage.alt = image.alt;
-    modalImage.width = Number(image.getAttribute('width'));
-    modalImage.height = Number(image.getAttribute('height'));
+    modalImage.width = Number(image.dataset.originalWidth);
+    modalImage.height = Number(image.dataset.originalHeight);
+    modalImage.src = image.dataset.original!;
     modalDots.forEach((dot, index) => dot.setAttribute('aria-pressed', String(index === modalActive)));
     modalPrevious.setAttribute('aria-disabled', String(modalActive === 0));
     modalNext.setAttribute('aria-disabled', String(modalActive === images.length - 1));

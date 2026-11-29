@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
+import portrait from '../../assets/alexander-ember.webp';
 import { resume, yearsOfExperience } from '../../lib/resume';
 const linkedin = resume.basics.profiles[0].url;
 ---
@@ -35,7 +37,15 @@ const linkedin = resume.basics.profiles[0].url;
     <div class="phone-wrap">
       <div class="phone">
         <div class="phone-status" aria-hidden="true"><span>09:41</span><span class="phone-island"></span><Icon name="solar:battery-full-linear" /></div>
-        <img src="/images/alexander-ember.webp" width="960" height="1440" alt="AI-styled studio portrait of Alexander Widing, in clear glasses and a black shirt, lit in warm orange" fetchpriority="high" />
+        <Image
+          src={portrait}
+          alt="AI-styled studio portrait of Alexander Widing, in clear glasses and a black shirt, lit in warm orange"
+          widths={[384, 640, 768, 960]}
+          sizes="(max-width: 1050px) 288px, (min-width: 1600px) 345px, 318px"
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+        />
         <div class="phone-caption">
           <p>Alexander<br />Widing</p>
           <div class="phone-footer"><span>Based in Bangkok<br />Originally from Sweden</span></div>
