@@ -1093,6 +1093,9 @@ section[id] {
   background: currentColor;
 }
 .product-card h4 {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 1lh;
+  overflow-wrap: anywhere;
   margin: 24px 0 14px;
   font-size: clamp(27px, 2.8vw, 42px);
   font-weight: 600;

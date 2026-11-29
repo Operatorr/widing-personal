@@ -4,7 +4,9 @@ import Hero from '../components/portfolio/Hero.astro';
 import Contributions from '../components/portfolio/Contributions.astro';
 import Career from '../components/portfolio/Career.astro';
 import About from '../components/portfolio/About.astro';
+import portfolioStyles from '../styles/portfolio.css?inline';
 ---
 <PortfolioLayout title="Alexander Widing — Solutions Architect & Founding Engineer" description="Swedish solutions architect and founding engineer based in Bangkok. I design and build SaaS platforms and the LLM features that run on them. Swedish citizen with EU right to work.">
+  <style slot="head" is:inline set:html={portfolioStyles}></style>
   <main id="main"><Hero /><Contributions /><Career /><About /></main>
 </PortfolioLayout>

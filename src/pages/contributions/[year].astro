@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import Contributions from '../../components/portfolio/Contributions.astro';
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import { years } from '../../lib/contributions';
+import '../../styles/portfolio.css';
 
 export const getStaticPaths = (() => years.map(year => ({
   params: { year: String(year) },
